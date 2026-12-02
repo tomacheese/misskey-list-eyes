@@ -1,13 +1,16 @@
+FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
+
 FROM node:26-alpine AS builder
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
 
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
+
 # hadolint ignore=DL3018
 RUN apk update && \
-  apk upgrade && \
-  npm install -g corepack@latest && \
-  corepack enable
+  apk upgrade
 
 WORKDIR /app
 
