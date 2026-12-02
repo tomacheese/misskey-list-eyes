@@ -48,7 +48,7 @@ function run(
   isFirst = false
 ) {
   return processNotes(notes, {
-    browser: {} as Browser,
+    browser: {} as unknown as Browser,
     discord: { sendMessage } as unknown as DiscordApi,
     instanceDomain: 'misskey.example',
     isFirst,

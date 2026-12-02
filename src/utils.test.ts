@@ -223,7 +223,7 @@ describe('initPuppeteerBrowser', () => {
   })
 
   it('returns the Browser immediately when launch succeeds', async () => {
-    const browser = {} as Browser
+    const browser = {} as unknown as Browser
     launchMock.mockResolvedValueOnce(browser)
 
     const result = await initPuppeteerBrowser()
@@ -244,7 +244,7 @@ describe('initPuppeteerBrowser', () => {
   })
 
   it('retries and returns the Browser when launch succeeds after a transient failure', async () => {
-    const browser = {} as Browser
+    const browser = {} as unknown as Browser
     launchMock
       .mockRejectedValueOnce(new Error('timeout'))
       .mockResolvedValueOnce(browser)
