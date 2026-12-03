@@ -19,7 +19,7 @@ pnpm install   # install dependencies
 pnpm start     # run src/main.ts with tsx
 pnpm dev       # tsx watch (hot reload)
 pnpm test      # vitest run
-pnpm lint      # prettier --check src, eslint, tsc (run via run-z)
+pnpm lint      # prettier --check src, eslint, tsc (run via npm-run-all2)
 pnpm fix       # prettier --write src, eslint --fix
 ```
 
