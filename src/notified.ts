@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import path from 'node:path'
+import { writeJsonAtomicSync } from '@book000/node-utils'
 
 const NOTIFIED_PATH = process.env.NOTIFIED_PATH ?? 'data/notified.json'
 
@@ -47,26 +47,15 @@ function readLedger(): string[] {
 }
 
 /**
- * Writes the ledger so that `NOTIFIED_PATH` is never left partially written:
- * the content goes to a sibling temporary file that is renamed over the ledger.
+ * Writes the ledger so that `NOTIFIED_PATH` is never left partially written;
+ * on failure the previous ledger stays intact and the error is rethrown.
  */
 function writeLedger(ids: string[]): void {
-  fs.mkdirSync(path.dirname(NOTIFIED_PATH), { recursive: true })
-  const temporaryPath = `${NOTIFIED_PATH}.tmp`
-  const fd = fs.openSync(temporaryPath, 'w')
-  try {
-    const data = Buffer.from(JSON.stringify(ids, null, 2))
-    const written = fs.writeSync(fd, data)
-    if (written !== data.length) {
-      throw new Error(
-        `Short write to ${temporaryPath}: wrote ${written} of ${data.length} bytes`
-      )
-    }
-    fs.fsyncSync(fd)
-  } finally {
-    fs.closeSync(fd)
-  }
-  fs.renameSync(temporaryPath, NOTIFIED_PATH)
+  writeJsonAtomicSync(NOTIFIED_PATH, ids, {
+    indent: 2,
+    fsync: true,
+    mkdir: true
+  })
 }
 
 export class Notified {
