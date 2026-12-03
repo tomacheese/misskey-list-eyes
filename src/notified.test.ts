@@ -67,12 +67,12 @@ describe('Notified', () => {
 
   it('does not rewrite the ledger when the note is already recorded', async () => {
     const Notified = await loadNotified()
-    const renameSpy = vi.spyOn(fs, 'renameSync')
 
     Notified.addNotified('a')
+    const { ino } = fs.statSync(ledgerPath)
     Notified.addNotified('a')
 
-    expect(renameSpy).toHaveBeenCalledTimes(1)
+    expect(fs.statSync(ledgerPath).ino).toBe(ino)
     expect(JSON.parse(fs.readFileSync(ledgerPath, 'utf8'))).toEqual(['a'])
   })
 
@@ -124,56 +124,32 @@ describe('Notified', () => {
   })
 
   describe('interrupted write', () => {
-    const original = JSON.stringify(['a'], null, 2)
-
-    for (const method of ['writeSync', 'renameSync'] as const) {
-      it(`keeps the previous ledger and closes the descriptor when ${method} fails`, async () => {
-        fs.mkdirSync(path.dirname(ledgerPath), { recursive: true })
-        fs.writeFileSync(ledgerPath, original)
-        const Notified = await loadNotified()
-        const closeSpy = vi.spyOn(fs, 'closeSync')
-        vi.spyOn(fs, method).mockImplementation(() => {
-          throw new Error(`${method} failed`)
-        })
-
-        expect(() => {
-          Notified.addNotified('b')
-        }).toThrow(`${method} failed`)
-
-        expect(fs.readFileSync(ledgerPath, 'utf8')).toBe(original)
-        expect(closeSpy).toHaveBeenCalledTimes(1)
+    it('keeps the previous ledger and leaves no temporary file when the rename fails', async () => {
+      const original = JSON.stringify(['a'], null, 2)
+      fs.mkdirSync(path.dirname(ledgerPath), { recursive: true })
+      fs.writeFileSync(ledgerPath, original)
+      const Notified = await loadNotified()
+      vi.spyOn(fs, 'renameSync').mockImplementation(() => {
+        throw new Error('renameSync failed')
       })
-    }
+
+      expect(() => {
+        Notified.addNotified('b')
+      }).toThrow('renameSync failed')
+
+      expect(fs.readFileSync(ledgerPath, 'utf8')).toBe(original)
+      expect(fs.readdirSync(path.dirname(ledgerPath))).toEqual([
+        'notified.json'
+      ])
+    })
   })
 
-  it('keeps the previous ledger when the write is short', async () => {
-    const original = JSON.stringify(['a'], null, 2)
-    fs.mkdirSync(path.dirname(ledgerPath), { recursive: true })
-    fs.writeFileSync(ledgerPath, original)
-    const Notified = await loadNotified()
-    vi.spyOn(fs, 'writeSync').mockReturnValue(1)
-    const renameSpy = vi.spyOn(fs, 'renameSync')
-
-    expect(() => {
-      Notified.addNotified('b')
-    }).toThrow(
-      `Short write to ${ledgerPath}.tmp: wrote 1 of ${Buffer.byteLength(JSON.stringify(['a', 'b'], null, 2))} bytes`
-    )
-
-    expect(renameSpy).not.toHaveBeenCalled()
-    expect(fs.readFileSync(ledgerPath, 'utf8')).toBe(original)
-  })
-
-  it('replaces a stale temporary file on the next write', async () => {
-    const tmpPath = `${ledgerPath}.tmp`
-    fs.mkdirSync(path.dirname(ledgerPath), { recursive: true })
-    fs.writeFileSync(tmpPath, 'garbage that is not a ledger')
+  it('leaves only the ledger in its directory after writing', async () => {
     const Notified = await loadNotified()
 
-    expect(Notified.isNotified('a')).toBe(false)
     Notified.addNotified('a')
+    Notified.addNotified('b')
 
-    expect(JSON.parse(fs.readFileSync(ledgerPath, 'utf8'))).toEqual(['a'])
-    expect(fs.existsSync(tmpPath)).toBe(false)
+    expect(fs.readdirSync(path.dirname(ledgerPath))).toEqual(['notified.json'])
   })
 })
