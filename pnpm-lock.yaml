@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@book000/eslint-config':
-        specifier: 1.18.3
-        version: 1.18.3(eslint@10.16.0)(typescript@6.0.3)
+        specifier: 1.18.7
+        version: 1.18.7(eslint@10.16.0)(typescript@6.0.3)
       '@book000/node-utils':
         specifier: 1.27.1
         version: 1.27.1
@@ -218,8 +218,8 @@ importers:
 
 packages:
 
-  '@book000/eslint-config@1.18.3':
-    resolution: {integrity: sha512-NFnEQtKVmOb18o6y8C6roIMD8p4YyZvEYOfO4nAiPj6XyDHkA1W3oatrV0TWj+Xkl/R87rVXt3tYpNn5qRKu0g==}
+  '@book000/eslint-config@1.18.7':
+    resolution: {integrity: sha512-R6F0pJMD8kyvPW6tG5IQ/mKvtXP7F5cxCEug0WDXTw1RjW8/hyQpJY89ZqBxKZLj/d4Yil/u/UxIiUlAoibiIQ==}
     peerDependencies:
       eslint: ^10.4.0
 
@@ -1228,8 +1228,8 @@ packages:
     resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
     engines: {node: '>=18'}
 
-  globals@17.14.0:
-    resolution: {integrity: sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==}
+  globals@17.15.0:
+    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
     engines: {node: '>=18'}
 
   globrex@0.1.2:
@@ -1899,13 +1899,13 @@ packages:
 
 snapshots:
 
-  '@book000/eslint-config@1.18.3(eslint@10.16.0)(typescript@6.0.3)':
+  '@book000/eslint-config@1.18.7(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       eslint: 10.16.0
       eslint-config-prettier: 10.1.9(eslint@10.16.0)
       eslint-plugin-unicorn: 80.0.0(eslint@10.16.0)(typescript@6.0.3)
-      globals: 17.14.0
+      globals: 17.15.0
       neostandard: 0.14.1(eslint@10.16.0)(typescript@6.0.3)
       typescript-eslint: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
     transitivePeerDependencies:
@@ -2614,7 +2614,7 @@ snapshots:
       entities: 8.1.0
       eslint: 10.16.0
       find-up-simple: 1.0.1
-      globals: 17.14.0
+      globals: 17.15.0
       identifier-regex: 1.1.0
       indent-string: 5.0.0
       is-builtin-module: 5.0.0
@@ -2772,7 +2772,7 @@ snapshots:
 
   globals@15.15.0: {}
 
-  globals@17.14.0: {}
+  globals@17.15.0: {}
 
   globrex@0.1.2: {}
 
@@ -2949,7 +2949,7 @@ snapshots:
       eslint-plugin-n: 18.6.0(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-promise: 7.3.0(eslint@10.16.0)
       find-up: 8.0.0
-      globals: 17.14.0
+      globals: 17.15.0
       peowly: 2.0.1
       typescript-eslint: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
     transitivePeerDependencies:
