@@ -6,9 +6,13 @@
   "private": true,
   "repository": "https://github.com/tomacheese/misskey-list-eyes",
   "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a",
+  "imports": {
+    "#/*": "./dist/*"
+  },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "start": "tsx ./src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
     "dev": "tsx watch ./src/main.ts",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
     "lint:prettier": "prettier --check src",
@@ -19,14 +23,16 @@
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
     "fix:prettier": "prettier --write src"
   },
+  "dependencies": {
+    "@book000/node-utils": "1.27.1",
+    "puppeteer-core": "25.19.0"
+  },
   "devDependencies": {
     "@book000/eslint-config": "1.18.3",
-    "@book000/node-utils": "1.27.1",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.1",
-    "puppeteer-core": "25.19.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

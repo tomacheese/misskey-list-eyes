@@ -3,7 +3,7 @@ set -e
 
 while :
 do
-  ./node_modules/.bin/tsx ./src/main.ts || true
+  node --enable-source-maps ./dist/main.js || true
 
   # wait 5 minutes
   echo Waiting 5 minutes...
