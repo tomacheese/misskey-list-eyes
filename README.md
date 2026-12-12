@@ -47,6 +47,12 @@ All settings are configured with environment variables.
 # Install dependencies
 pnpm install
 
+# Build (compile src/ to dist/)
+pnpm build
+
+# Run the compiled app (build first)
+pnpm start
+
 # Run tests
 pnpm test
 

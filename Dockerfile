@@ -1,6 +1,6 @@
-FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
+FROM ghcr.io/pnpm/pnpm:12.25.1-alpine AS pnpm
 
-FROM node:26-alpine AS builder
+FROM node:26-alpine AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
@@ -16,14 +16,21 @@ WORKDIR /app
 
 COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
 
+FROM base AS prod-deps
+
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm fetch --prod && \
+  pnpm install --prod --frozen-lockfile --offline
+
+FROM base AS builder
+
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm fetch && \
   pnpm install --frozen-lockfile --offline
 
-COPY tsconfig.json ./
+COPY tsconfig.json tsconfig.build.json ./
 COPY src src
 
-# Catch type errors at build time, before tsx hits them at runtime
-RUN pnpm exec tsc --noEmit
+# Compile TypeScript into dist/ (also catches type errors at build time)
+RUN pnpm run build
 
 FROM zenika/alpine-chrome:with-puppeteer-xvfb AS runner
 
@@ -47,10 +54,9 @@ WORKDIR /app
 # does not support loading it via require(), so use the Node.js binary from the builder stage
 COPY --from=builder /usr/local/bin/node /usr/local/bin/node
 
-COPY --from=builder /app/package.json ./
-COPY --from=builder /app/tsconfig.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/src ./src
+COPY package.json ./
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
 
 COPY entrypoint.sh .
 RUN chmod +x entrypoint.sh && mkdir -p /data /app/logs && chown chrome:chrome /data /app/logs
