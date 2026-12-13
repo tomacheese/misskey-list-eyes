@@ -24,7 +24,7 @@
     "fix:prettier": "prettier --write src"
   },
   "dependencies": {
-    "@book000/node-utils": "1.27.13",
+    "@book000/node-utils": "1.27.14",
     "puppeteer-core": "26.1.0"
   },
   "devDependencies": {
